@@ -1,0 +1,1 @@
+{"version":1,"seq":13,"msg_id":"MOTOR_PULSE_STATUS","t_ms":4201,"data":{"state":"RUNNING","motor_number":2,"power_percent":0,"detail":"Configured slot pulse running"}}

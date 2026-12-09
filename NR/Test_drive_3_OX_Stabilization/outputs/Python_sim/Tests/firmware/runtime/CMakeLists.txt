@@ -1,0 +1,43 @@
+add_executable(adcs_runtime_test test_runtime.cpp)
+target_link_libraries(adcs_runtime_test PRIVATE adcs_runtime)
+add_test(NAME control.runtime COMMAND adcs_runtime_test)
+add_executable(adcs_motor_check_test test_motor_check.cpp)
+target_link_libraries(adcs_motor_check_test PRIVATE adcs_runtime)
+add_test(NAME control.motor_check COMMAND adcs_motor_check_test)
+add_executable(adcs_single_motor_pulse_test test_single_motor_pulse.cpp)
+target_link_libraries(adcs_single_motor_pulse_test PRIVATE adcs_runtime)
+add_test(NAME control.single_motor_pulse COMMAND adcs_single_motor_pulse_test)
+add_executable(adcs_single_motor_pulse_runtime_test test_single_motor_pulse_runtime.cpp
+    ${PROJECT_SOURCE_DIR}/Cube_Firmware/components/adcs_runtime/src/features/motor_pulse/single_motor_pulse_runtime.cpp
+    ${PROJECT_SOURCE_DIR}/Cube_Firmware/components/adcs_runtime/src/features/motor_check/motor_check_runtime.cpp)
+target_include_directories(adcs_single_motor_pulse_runtime_test PRIVATE stubs)
+target_link_libraries(adcs_single_motor_pulse_runtime_test PRIVATE adcs_runtime)
+add_test(NAME control.single_motor_pulse_runtime COMMAND adcs_single_motor_pulse_runtime_test)
+add_executable(adcs_motor_check_runtime_test test_motor_check_runtime.cpp
+    ${PROJECT_SOURCE_DIR}/Cube_Firmware/components/adcs_runtime/src/features/motor_check/motor_check_runtime.cpp
+    ${PROJECT_SOURCE_DIR}/Cube_Firmware/components/adcs_runtime/src/features/motor_pulse/single_motor_pulse_runtime.cpp)
+target_include_directories(adcs_motor_check_runtime_test PRIVATE stubs)
+target_link_libraries(adcs_motor_check_runtime_test PRIVATE adcs_runtime)
+add_test(NAME control.motor_check_runtime COMMAND adcs_motor_check_runtime_test)
+add_executable(adcs_moteus_stabilization_output_test test_moteus_stabilization_output.cpp)
+target_link_libraries(adcs_moteus_stabilization_output_test PRIVATE adcs_runtime)
+add_test(NAME control.moteus_stabilization_output COMMAND adcs_moteus_stabilization_output_test)
+add_executable(adcs_stabilization_runtime_test test_stabilization_runtime.cpp)
+target_link_libraries(adcs_stabilization_runtime_test PRIVATE adcs_runtime)
+add_test(NAME control.stabilization_runtime COMMAND adcs_stabilization_runtime_test)
+add_executable(adcs_tcp_endpoint tcp_endpoint.cpp)
+target_link_libraries(adcs_tcp_endpoint PRIVATE adcs_runtime)
+foreach(target adcs_runtime_test adcs_motor_check_test adcs_single_motor_pulse_test adcs_single_motor_pulse_runtime_test adcs_motor_check_runtime_test adcs_moteus_stabilization_output_test
+               adcs_stabilization_runtime_test adcs_tcp_endpoint)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+endforeach()
+if(Python3_Interpreter_FOUND)
+    add_test(NAME control.runtime_tcp COMMAND ${Python3_EXECUTABLE} -I -B
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_tcp.py $<TARGET_FILE:adcs_tcp_endpoint> ${PROJECT_SOURCE_DIR})
+    set_tests_properties(control.runtime_tcp PROPERTIES TIMEOUT 30)
+    add_test(NAME control.runtime_ground_station COMMAND ${Python3_EXECUTABLE} -I -B
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_ground_station_tcp.py $<TARGET_FILE:adcs_tcp_endpoint> ${PROJECT_SOURCE_DIR})
+    set_tests_properties(control.runtime_ground_station PROPERTIES TIMEOUT 30 SKIP_RETURN_CODE 77)
+endif()

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142822">
+  <title>Cube ADCS · System Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guidance.css">
+  <script defer src="sources.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="planner-data.js"></script>
+  <script defer src="guidance-data.js"></script>
+  <script defer src="guidance.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#map/system"><span class="brand-icon">◈</span><span>CUBE ADCS<small>SYSTEM EXPLORER</small></span></a>
+  <div class="edition"><span class="pulse"></span> Architecture & planning <span>v0.7-en</span></div>
+  <div class="search-box"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search blocks, messages, tasks and terms" placeholder="Search the system…" autocomplete="off"><kbd>/</kbd></div>
+  <div id="search-results" hidden></div>
+  <nav class="main-nav" aria-label="Sections">
+    <a href="#map/system" data-tab="map"><span>▦</span> System map <span class="nav-arrow">↗</span></a>
+    <a href="#overview" data-tab="overview"><span>◫</span> Project Overview</a>
+    <a href="#walkthroughs/status/1" data-tab="walkthroughs"><span>↳</span> Guided Walkthroughs</a>
+    <a href="#tasks" data-tab="tasks"><span>☷</span> Task Board</a>
+    <a href="#decisions" data-tab="decisions"><span>◇</span> Open Decisions</a>
+    <a href="#history" data-tab="history"><span>◷</span> Review History</a>
+    <a href="#messages/GET_STATUS" data-tab="messages"><span>⇄</span> TMTC messages <span class="count">4</span></a>
+    <a href="#glossary" data-tab="glossary"><span>?</span> Glossary</a>
+    <a href="#sources" data-tab="sources"><span>▤</span> Sources and decisions</a>
+  </nav>
+  <div class="sidebar-label">EXPLORE BY LEVEL</div>
+  <nav id="tree" class="tree" aria-label="System hierarchy"></nav>
+  <div class="sidebar-footer"><div class="footer-orbit">◌</div><div>A shared view of the project<small>Local reference · no cube connection</small></div></div>
+</aside>
+<main>
+  <header class="topbar"><div><span class="eyebrow">CUBE ADCS / SYSTEMS ENGINEERING</span><h1 id="page-title">System map</h1></div><button class="help-button" id="help" title="Navigation help" aria-label="Navigation help">?</button><div class="snapshot">DOCUMENTARY BASELINE<span>23 OCT 2026</span></div></header>
+  <div id="review-context"></div>
+  <div id="content"></div>
+</main>
+<dialog id="modal"><div class="modal-header"><h2 id="modal-title"></h2><button id="close-modal" class="icon-button" aria-label="Close">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Enable JavaScript in your browser to explore the system.</noscript>
+</body>
+</html>

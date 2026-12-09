@@ -1,0 +1,7 @@
+# Generic ESP32-S3 build baseline; not a verified XIAO board configuration.
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_COMPILER_OPTIMIZATION_DEBUG=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_FREERTOS_HZ=100
+CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
+# No PSRAM, camera, network, motor or peripheral initialization in C1.

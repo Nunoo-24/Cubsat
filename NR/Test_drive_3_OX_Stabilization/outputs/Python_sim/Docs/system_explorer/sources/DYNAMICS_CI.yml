@@ -1,0 +1,52 @@
+name: Simulator and dynamics
+
+on:
+  push:
+    paths:
+      - 'Simulator/**'
+      - 'Tests/**'
+      - 'Docs/**'
+      - 'tmtc_protocol.py'
+      - '.github/workflows/dynamics.yml'
+  pull_request:
+    paths:
+      - 'Simulator/**'
+      - 'Tests/**'
+      - 'Docs/**'
+      - 'tmtc_protocol.py'
+      - '.github/workflows/dynamics.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      ADCS_NETWORK_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Python regression tests
+        run: python -B -m unittest discover -s Tests -p 'test_*.py' -v
+      - name: Validate hypothetical analytic trajectories
+        run: python -B -m Simulator.dynamics.examples
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate browser detector and scripts
+        run: |
+          node --check Simulator/web/dashboard.js
+          node --check Simulator/web/webcam.js
+          node Tests/test_point_detector.js
+          node Tests/test_webcam_lifecycle.js
+      - name: Validate Explorer sources and contracts
+        run: |
+          python -B Docs/system_explorer/build_sources.py --check
+          python -B Docs/system_explorer/build_planner.py --check
+          node Docs/system_explorer/verify.cjs
+          node Docs/system_explorer/verify_planner.cjs
+          node Docs/system_explorer/verify_guidance.cjs
+          node Docs/system_explorer/verify_adoption.cjs

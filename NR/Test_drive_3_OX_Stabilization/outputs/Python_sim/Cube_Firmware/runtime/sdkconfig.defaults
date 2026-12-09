@@ -1,0 +1,16 @@
+# C8 polling granularity only; not proof of device sampling or task deadlines.
+CONFIG_FREERTOS_HZ=1000
+# The C8 XIAO ESP32-S3 Sense camera stores frame buffers in onboard octal PSRAM.
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+# USB Serial/JTAG is the binary TMTC transport. Do not send console logs on it.
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# The camera driver uses raw ROM printf for FB-OVF events, bypassing log levels.
+# No console channel may write those diagnostics into the binary USB TMTC stream.
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+# Match the recovered XIAO board's 8 MiB layout. Keeping its factory image and
+# both OTA slots preserves rollback while the integrated runtime is commissioned.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="runtime/partitions_xiao_8mb.csv"

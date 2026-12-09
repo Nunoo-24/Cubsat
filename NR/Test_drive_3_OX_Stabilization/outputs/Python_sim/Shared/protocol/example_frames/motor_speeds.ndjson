@@ -1,0 +1,1 @@
+{"version":1,"seq":0,"msg_id":"MOTOR_SPEEDS","t_ms":1000,"data":{"timestamp_us":1000000,"source":"HARDWARE","wheel_indices":[1,2,3],"sample_timestamp_us":[990000,990000,null],"relative_rad_s":[6.283185307179586,-6.283185307179586,null],"valid":[true,true,false]}}

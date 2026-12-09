@@ -1,0 +1,15 @@
+menu "Cube ADCS C8 laboratory runtime"
+    config ADCS_WIFI_SSID
+        string "Local Wi-Fi station SSID (keep generated sdkconfig out of Git)"
+        default ""
+    config ADCS_WIFI_PASSWORD
+        string "Local WPA2/WPA3 password (keep generated sdkconfig out of Git)"
+        default ""
+    config ADCS_TCP_PORT
+        int "TMTC TCP port"
+        range 1024 65535
+        default 5000
+    config ADCS_HOSTNAME
+        string "DHCP hostname (not mDNS advertisement)"
+        default "cube-adcs"
+endmenu

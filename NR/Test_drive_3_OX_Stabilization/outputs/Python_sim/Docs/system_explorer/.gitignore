@@ -1,0 +1,7 @@
+# Development-only dependencies and local outputs.
+node_modules/
+.store/
+__pycache__/
+*.pyc
+interaction-results.txt
+artifacts/

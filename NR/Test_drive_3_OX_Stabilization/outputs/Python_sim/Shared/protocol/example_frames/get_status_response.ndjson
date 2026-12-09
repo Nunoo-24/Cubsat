@@ -1,0 +1,2 @@
+{"version":1,"seq":0,"msg_id":"ACK","t_ms":12345,"data":{"ref_seq":42,"accepted":true}}
+{"version":1,"seq":1,"msg_id":"SYSTEM_STATUS","t_ms":12345,"data":{"mode":"STANDBY","uptime_ms":2000}}

@@ -1,0 +1,33 @@
+menu "ADCS sensing recorder"
+
+choice ADCS_RECORDER_IMU_MODEL
+    prompt "IMU model"
+    default ADCS_RECORDER_IMU_MPU6500
+    help
+        Select the exact accelerometer/gyroscope fitted to the board. The
+        recorder checks WHO_AM_I and does not detect or substitute models.
+
+config ADCS_RECORDER_IMU_MPU6050
+    bool "MPU-6050"
+
+config ADCS_RECORDER_IMU_MPU6500
+    bool "MPU-6500"
+
+endchoice
+
+choice ADCS_RECORDER_IMU_ADDRESS
+    prompt "IMU I2C address (7-bit)"
+    default ADCS_RECORDER_IMU_ADDRESS_69
+    help
+        Select the address from the board wiring / AD0 strap. This setting
+        applies to the MPU IMU only; the LIS3MDL address remains unchanged.
+
+config ADCS_RECORDER_IMU_ADDRESS_68
+    bool "0x68 (AD0 low)"
+
+config ADCS_RECORDER_IMU_ADDRESS_69
+    bool "0x69 (AD0 high)"
+
+endchoice
+
+endmenu

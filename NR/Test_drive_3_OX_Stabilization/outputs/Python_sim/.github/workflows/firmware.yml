@@ -1,0 +1,54 @@
+name: Portable firmware
+on:
+  push:
+    paths:
+      - 'CMakeLists.txt'
+      - 'Cube_Firmware/**'
+      - 'Tests/firmware/**'
+      - 'Ground_Station/ground_station/**'
+      - 'Shared/python/**'
+      - 'Ground_Station/run.py'
+      - 'Simulator/dynamics/**'
+      - 'Simulator/native_bridge.py'
+      - 'Simulator/native_application.py'
+      - 'Docs/firmware/**'
+      - '.github/workflows/firmware.yml'
+  pull_request:
+    paths:
+      - 'CMakeLists.txt'
+      - 'Cube_Firmware/**'
+      - 'Tests/firmware/**'
+      - 'Ground_Station/ground_station/**'
+      - 'Shared/python/**'
+      - 'Ground_Station/run.py'
+      - 'Simulator/dynamics/**'
+      - 'Simulator/native_bridge.py'
+      - 'Simulator/native_application.py'
+      - 'Docs/firmware/**'
+      - '.github/workflows/firmware.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Configure C++17 and require Python plant checks
+        run: cmake -S . -B chat_outputs/ci/host -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DADCS_REQUIRE_PYTHON_TESTS=ON
+      - name: Build portable firmware and Sensing tools
+        run: cmake --build chat_outputs/ci/host --parallel 2
+      - name: Execute CTest
+        run: ctest --test-dir chat_outputs/ci/host --output-on-failure --parallel 2
+      - name: Validate C8 TCP with the actual Ground Station
+        env:
+          ADCS_GS_TCP_TESTS: "1"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth
+          xvfb-run -a python -c "import tkinter; root = tkinter.Tk(); root.destroy()"
+          xvfb-run -a ctest --test-dir chat_outputs/ci/host --output-on-failure -R '^control.runtime_ground_station$'

@@ -1,0 +1,17 @@
+# Sensing recorder only (not the cube firmware configuration).
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_COMPILER_OPTIMIZATION_DEBUG=y
+# 1 ms scheduler tick so the polling loop can follow a 200 Hz IMU.
+CONFIG_FREERTOS_HZ=1000
+# The XIAO ESP32-S3 USB-C port is the chip's USB Serial/JTAG peripheral. Make it
+# the primary console so the log reaches the PC over the USB cable at USB speed:
+# the default primary console (UART0 at 115200 baud, about 11.5 kB/s) cannot
+# carry the roughly 30 kB/s of log lines.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Keep the console quiet: the output is the data log itself.
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+# XIAO ESP32-S3 Sense camera frame buffers require its onboard octal PSRAM.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y

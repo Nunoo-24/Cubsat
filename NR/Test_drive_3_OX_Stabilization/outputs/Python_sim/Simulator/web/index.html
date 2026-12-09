@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Cube Simulator · Local view</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2360ded2' d='M16 2 29 9v14l-13 7L3 23V9zm0 3L7 10l9 5 9-5zm-10 8v8l8 5v-9zm12 4v9l8-5v-8z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/point-detector.js" defer></script>
+  <script src="/webcam.js" defer></script>
+  <script src="/scene.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="header">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 13 7.5v15L18 33 5 25.5v-15Zm0 0v15m13-7.5L18 18 5 10.5m13 7.5v15"/></svg>
+      <div><h1>Cube Simulator</h1><p>LOCAL VIEW <span> / </span> LEVEL 0</p></div>
+    </div>
+    <div class="header-status"><span id="source-tag" class="fixture-tag">SIMULATION DATA</span><span id="view-status" class="view-status"><i></i>Connecting</span></div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div><span class="eyebrow">ATTITUDE MONITOR</span><h2>Your cube, in view.</h2><p>Follow the simulated motion and data availability in real time.</p></div>
+      <div class="clock"><span>SIMULATION TIME</span><strong id="sim-time">00:00.00</strong><small>Uptime <span id="uptime">—</span></small></div>
+    </div>
+
+    <section id="tracking-panel" class="panel tracking-panel" hidden aria-labelledby="tracking-title">
+      <div class="panel-heading"><div><span id="tracking-scope" class="panel-kicker">LOCAL SCENARIO INPUT / THREE-WHEEL DEMO</span><h3 id="tracking-title">Follow a black point</h3></div><span id="tracking-state" class="mode-tag">Not started</span></div>
+      <div class="tracking-workspace">
+        <div class="camera-column">
+          <video id="camera-video" muted playsinline hidden></video>
+          <canvas id="camera-preview" width="320" height="240" role="img" aria-label="Local webcam or synthetic replay with black-point detection overlay"></canvas>
+          <p id="detection-status">One isolated black point on a light background. Images stay in this browser.</p>
+          <div class="camera-buttons"><button id="start-camera" type="button">Start webcam</button><button id="stop-camera" type="button" disabled>Stop input</button><button id="start-replay" type="button">Start synthetic replay</button></div>
+          <p id="camera-status" role="status">Camera off · no images recorded or uploaded</p>
+        </div>
+        <div class="tracking-controls">
+          <label class="route-setting">Feedback route<select id="tracking-feedback"><option value="reference">Angular reference + ideal state</option><option value="virtual">Synthetic virtual camera + ideal state</option></select></label><details class="camera-config"><summary>Mapping and detection settings</summary><div class="camera-settings">
+            <label>Assumed horizontal FOV (°)<input id="camera-fov" type="number" min="10" max="120" step="1" value="60"></label>
+            <label>Optical center (width fraction)<input id="camera-center" type="number" min="0.25" max="0.75" step="0.01" value="0.5"></label>
+            <label>Yaw sign<select id="camera-sign"><option value="-1">Image right → negative yaw</option><option value="1">Image right → positive yaw</option></select></label>
+
+            <label>Dark threshold<input id="camera-threshold" type="range" min="15" max="140" value="70"></label>
+            <label class="mirror-setting"><input id="camera-mirror" type="checkbox">Mirror preview only</label>
+          </div></details>
+          <div class="tracking-values">
+            <div><span>Target world yaw / elevation</span><strong id="target-angle">—</strong></div>
+            <div><span>Rate-limited reference</span><strong id="limited-reference">—</strong></div>
+            <div><span id="pointing-error-label">Pointing error</span><strong id="tracking-error">—</strong></div>
+            <div><span>Requested motor torque · wheel</span><strong id="requested-torque">—</strong></div>
+          </div>
+          <p id="tracking-limits" class="tracking-note"></p>
+          <div class="virtual-row"><canvas id="virtual-preview" width="160" height="90" role="img" aria-label="Synthetic point viewed from the cube camera"></canvas><div><strong>Virtual camera · attached to cube +X</strong><p id="virtual-status">Waiting for target</p><p id="feedback-state"></p></div></div>
+          <p id="capture-info" class="tracking-note"></p>
+        </div>
+      </div>
+      <div id="scene-control" class="scene-control" hidden>
+        <span class="panel-kicker">SIMULATOR SCENE · LOCAL ONLY, NOT SENT OVER TMTC (THE TELEMETRY/TELECOMMAND PROTOCOL)</span>
+        <div class="camera-settings">
+          <label>Point azimuth (°, 0 = world +X, +90 = +Y)<input id="scene-azimuth" type="number" min="-180" max="180" step="1" value="120"></label>
+          <label>Point elevation (°, up = +)<input id="scene-elevation" type="number" min="-90" max="90" step="1" value="0"></label>
+        </div>
+        <div class="camera-buttons"><button id="scene-place" type="button">Place point</button><button id="scene-clear" type="button">Clear point</button><button id="scene-reset" type="button">Reset simulation</button></div>
+        <p id="scene-status" class="tracking-note" role="status">The Ground Station cannot change this scene; it only commands the cube.</p>
+      </div>
+      <p id="tracking-disclaimer" class="tracking-disclaimer">THREE-WHEEL DEMO · Coupled physical quaternion plant; mounting, gains, inertias and limits are hypothetical. A point provides two angular degrees of freedom: world-up defines roll with ideal plant feedback. No S1 estimator, delivered firmware, native bridge, SIL or hardware calibration. On loss or stop, the last direction is held. Center anchors to the full current pose at input start. Image down maps to body −Z; mirroring affects preview only.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel scene-panel" aria-labelledby="scene-title">
+        <div class="panel-heading"><div><span class="panel-kicker">01 / ORIENTATION</span><h3 id="scene-title">Body view</h3></div><span class="mode-tag">STANDBY</span></div>
+        <div class="scene-wrap">
+          <canvas id="cube-view" aria-label="Illustrative 3D cube showing yaw about the positive Z axis. Drag to change the viewing angle." role="img"></canvas>
+          <div class="scene-corner"><span class="live-dot"></span><span id="pose-label">Waiting for a usable sample</span></div>
+          <div id="scene-caption" class="scene-caption">Waiting for physical pose</div>
+        </div>
+        <div class="scene-toolbar"><div class="axis-legend"><span><i class="x"></i>X forward</span><span><i class="y"></i>Y left</span><span><i class="z"></i>Z up</span></div><button id="reset-view" type="button" title="Reset the viewing angle only">Reset view <span>↗</span></button></div>
+      </section>
+
+      <aside class="readouts">
+        <section class="panel metric" aria-labelledby="yaw-title">
+          <div class="metric-heading"><h3 id="yaw-title">Yaw angle</h3><span class="metric-symbol">ψ</span></div>
+          <div id="yaw-value" class="metric-value">—<span>°</span></div>
+          <div class="metric-footer"><span id="yaw-radians">No usable sample</span><span class="key cyan">YAW</span></div>
+        </section>
+        <section class="panel metric compact" aria-labelledby="rate-title">
+          <div class="metric-heading"><h3 id="rate-title">Body yaw rate</h3><span id="rate-symbol" class="metric-symbol small">dψ/dt</span></div>
+          <div id="rate-value" class="rate-value">—<span>°/s</span></div>
+          <div class="metric-footer"><span id="rate-radians">No usable sample</span><span class="key purple">RATE</span></div>
+        </section>
+        <section class="panel availability">
+          <div class="status-row"><div><span class="panel-kicker">SAMPLE AVAILABILITY</span><strong id="sample-status">Waiting</strong></div><span id="sample-dot" class="availability-dot waiting"></span></div>
+          <p id="sample-description">Waiting for simulator state.</p>
+          <div class="mini-divider"></div>
+          <div class="status-row link-row"><span>Ground Station</span><span id="gs-status" class="pill muted">Waiting for connection</span></div>
+          <div class="endpoint-row"><span id="tcp-address">TCP · —</span><span>Next seq <b id="next-seq">0</b></span></div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="dynamics-panel" class="panel dynamics-panel" hidden aria-labelledby="dynamics-title">
+      <div class="panel-heading"><div><span class="panel-kicker">REACTION WHEELS / IDEAL PLANT</span><h3 id="dynamics-title">Physical ground truth</h3></div><span class="mode-tag">HYPOTHETICAL PARAMETERS</span></div>
+      <div id="pose3d-values" class="pose3d-values" hidden><div><span>Euler roll / pitch / yaw · display only</span><strong id="euler3d">—</strong></div><div><span>Body rates X / Y / Z</span><strong id="rates3d">—</strong></div><div><span>Quaternion w / x / y / z · body → world</span><strong id="quaternion3d">—</strong></div></div>
+      <div class="dynamics-grid">
+        <div><span>Wheel speed · relative to body (W1 / W2 / W3)</span><strong id="wheel-relative">—</strong></div>
+        <div><span>Wheel speed · absolute (W1 / W2 / W3)</span><strong id="wheel-absolute">—</strong></div>
+        <div><span>Applied motor torque · on wheel</span><strong id="motor-torque">—</strong></div>
+        <div><span>External body torque</span><strong id="external-torque">—</strong></div>
+        <div><span>Total angular momentum</span><strong id="angular-momentum">—</strong></div>
+        <div><span>Simulation lag behind runtime</span><strong id="simulation-lag">—</strong></div>
+      </div>
+      <p id="dynamics-provenance" class="dynamics-note"></p>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="panel-heading"><div><span class="panel-kicker">02 / HISTORY</span><h3 id="chart-title">Attitude over time</h3></div><div class="chart-controls"><div class="segmented" aria-label="Chart quantity"><button type="button" data-chart="yaw" aria-pressed="true">Yaw</button><button type="button" data-chart="roll" hidden aria-pressed="false">Roll</button><button type="button" data-chart="pitch" hidden aria-pressed="false">Pitch</button><button type="button" data-chart="rate" aria-pressed="false">Rate</button><button type="button" data-chart="target" hidden aria-pressed="false">Target</button><button type="button" data-chart="error" hidden aria-pressed="false">Error</button><button type="button" data-chart="torque" hidden aria-pressed="false">Torque</button></div><button id="pause-chart" class="icon-button" type="button" aria-pressed="false">Pause chart</button></div></div>
+      <div class="chart-wrap"><svg id="history-chart" role="img" aria-label="Recent attitude history. Gaps indicate unavailable data." preserveAspectRatio="none"></svg><span id="chart-empty">Waiting for samples</span></div>
+      <div class="chart-footer"><span><i class="legend-dot"></i><span id="chart-legend">Yaw · degrees</span></span><span id="chart-note">Last 20 seconds · gaps mean no usable data</span></div>
+    </section>
+
+    <div class="bottom-row">
+      <div class="scenario"><span>SCENARIO</span><strong id="scenario-name">—</strong><span id="scenario-details"></span></div>
+      <p>This local view reads simulator state. TCP telemetry continues independently.</p>
+    </div>
+  </main>
+  <footer><span>CUBE ADCS <span class="footer-separator">/</span> Simulator diagnostics</span><span id="model-description">Simulation data · no active control</span></footer>
+</div>
+</body>
+</html>

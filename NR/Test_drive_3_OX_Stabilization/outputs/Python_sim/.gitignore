@@ -1,0 +1,39 @@
+# Python virtual environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+/.camera-deps/
+
+# Local environment files
+.env
+
+# Local VS Code settings
+.vscode/settings.json
+
+# Local preparation, downloaded tools, builds, logs and reports (all developers)
+/chat_outputs/
+/.build/
+/.cube_adcs_calibration.json
+/Docs/integration/evidence/
+
+# Local Ground Station import sources; the integrated files live at repository root.
+/ground_station/cube-adcs-2026-integrated.zip
+/ground_station/cube-adcs-2026-integrated/
+
+# Fallback build locations; documented firmware builds use chat_outputs instead
+/build/
+/build-*/
+/cmake-build-*/
+/Cube_Firmware/build/
+/Cube_Firmware/build-*/
+/Cube_Firmware/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# ESP-IDF generated configuration; keep Cube_Firmware/sdkconfig.defaults tracked
+/Cube_Firmware/sdkconfig
+/Cube_Firmware/sdkconfig.old
+/Cube_Firmware/managed_components/

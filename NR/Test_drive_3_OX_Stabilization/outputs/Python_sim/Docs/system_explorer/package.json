@@ -1,0 +1,17 @@
+{
+  "name": "cube-adcs-system-explorer",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Offline English architecture and interface documentation for Cube ADCS.",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "check": "node verify.cjs && node verify_planner.cjs && node verify_guidance.cjs && node verify_adoption.cjs",
+    "test": "node validation/smoke.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "30.1.3"
+  }
+}

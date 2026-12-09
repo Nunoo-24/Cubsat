@@ -1,0 +1,251 @@
+{
+  "foundation": {
+    "title": "Integrated C1 foundation",
+    "file": "C1_FOUNDATION.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Docs/firmware/C1_FOUNDATION.md",
+    "original_sha256": "fb6f7bd6b4bc7127213f24faa54e47107d2d0394ec48ac07fc130c35b203212b",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "icd": {
+    "title": "Historical TMTC ICD v0.1",
+    "file": "TMTC_ICD_v0.1.md",
+    "category": "Historical scalar / preliminary source",
+    "description": "Retained historical snapshot. Current three-wheel scope follows baseline 1.1, ICD 0.3 and prospective shared contract 0.2; no S1 implementation follows from a specification.",
+    "original_path": "Docs/TMTC_ICD_v0.1.md",
+    "original_sha256": "7d833bc7a14ab7843bd62cbce9105d9bd9945ad92e8054fb85a6f3264214da72",
+    "treatment": "English source snapshot"
+  },
+  "protocol": {
+    "title": "Python protocol module",
+    "file": "tmtc_protocol.py",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Current strict Python envelope/NDJSON code and separate 3D application validator; no C++ codec, GS UI or network adapter is supplied by this module.",
+    "original_path": "tmtc_protocol.py",
+    "original_sha256": "69dcc320d8425204e72dc690e49271e603e86281854a82a113bd1b4e5bd79264",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "architecture": {
+    "title": "Architecture and ownership",
+    "file": "ARCHITECTURE_AND_OWNERSHIP.md",
+    "category": "19 October handoff / planning",
+    "description": "Functional layers, data flow and responsibility boundaries.",
+    "original_path": "chat_outputs/firmware_handoff_en/ARCHITECTURE_AND_OWNERSHIP.md",
+    "original_sha256": "820f2b6dde537a77cc9661d2de02e697a49156b3cb622f00b1406ed97b234b4b",
+    "treatment": "English editorial adaptation of label mapping"
+  },
+  "external": {
+    "title": "Agreed external interfaces",
+    "file": "EXTERNAL_INTERFACES.md",
+    "category": "Historical scalar / preliminary source",
+    "description": "Retained historical snapshot. Current three-wheel scope follows baseline 1.1, ICD 0.3 and prospective shared contract 0.2; no S1 implementation follows from a specification.",
+    "original_path": "chat_outputs/firmware_handoff_en/EXTERNAL_INTERFACES.md",
+    "original_sha256": "cb1f0f418e544594a21fb8be2d89deeed0c71cb4fc5235485355a1213354963a",
+    "treatment": "English source snapshot"
+  },
+  "contract": {
+    "title": "S1 data contract v0.1",
+    "file": "SHARED_CONTRACT_v0.1.md",
+    "category": "Historical scalar / preliminary source",
+    "description": "Retained historical snapshot. Current three-wheel scope follows baseline 1.1, ICD 0.3 and prospective shared contract 0.2; no S1 implementation follows from a specification.",
+    "original_path": "chat_outputs/firmware_handoff_en/SHARED_CONTRACT_v0.1.md",
+    "original_sha256": "93718fa37d650802184509898648a373cc34e3b2be219b42d57e7cd9b591111e",
+    "treatment": "English source snapshot"
+  },
+  "context": {
+    "title": "Project context and guide",
+    "file": "PROJECT_CONTEXT.md",
+    "category": "Historical handoff dated 19 October",
+    "description": "Mission and guide hardware references. Repository-state statements are historical; later C1/C2 records provide subsequent status.",
+    "original_path": "chat_outputs/firmware_handoff_en/PROJECT_CONTEXT.md",
+    "original_sha256": "ad9db5117977b070e57b23ad2d51e1707cfc4c1badb485e42147387fdf8252df",
+    "treatment": "English source snapshot"
+  },
+  "c1": {
+    "title": "C1 closure · 21 October",
+    "file": "C1_CLOSURE_EN.md",
+    "category": "21 October status / English translation",
+    "description": "Foundation integration and recorded evidence, distinguishing host execution, ESP32-S3 compilation and physical execution.",
+    "original_path": "chat_outputs/planeamento_Cube_Firmware/05_Fecho_C1.md",
+    "original_sha256": "0bcc1ba609444db567c12efed2cb12b79d8a77d49b73d9dabab34741b0ad92ea",
+    "treatment": "English translation"
+  },
+  "c2": {
+    "title": "C2 preparation · 21 October",
+    "file": "C2_PREPARATION_EN.md",
+    "category": "Historical scalar / preliminary source",
+    "description": "Retained historical snapshot. Current three-wheel scope follows baseline 1.1, ICD 0.3 and prospective shared contract 0.2; no S1 implementation follows from a specification.",
+    "original_path": "chat_outputs/planeamento_Cube_Firmware/06_Preparacao_C2.md",
+    "original_sha256": "a8edfe55559a56b6a3a92d70debb119ebcecd052eca7343741252e1a5b545d74",
+    "treatment": "English translation"
+  },
+  "gs": {
+    "title": "Ground Station README",
+    "file": "GROUND_STATION_README.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Ground_Station/ground_station/README.md",
+    "original_sha256": "a36d9bd53947c5650989616ce4bb12f7b5dd8b9e16cee961f8d851d9f15f7a4b",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "sim": {
+    "title": "Simulator README · integrated host profiles",
+    "file": "SIMULATOR_README.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Integrated Level 0, ideal plant and host demo are implemented scopes. Remaining objective bullets and older stage descriptions are not evidence of delivered native algorithms or hardware.",
+    "original_path": "Simulator/README.md",
+    "original_sha256": "e1ae18d37024959137b5ed7a39b97543934f132bf49ca11777137f92de8ad5f7",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "decisions": {
+    "title": "Adopted decisions v1.0",
+    "file": "DECISIONS_BASELINE_v1.0.md",
+    "category": "Adopted contract · versioned PR #12 source",
+    "description": "Versioned source at 780bcbf. Adoption is distinct from implementation and physical validation.",
+    "original_path": "Docs/decisions/DECISIONS_BASELINE_v1.0.md",
+    "original_sha256": "1ba7aa74599a04b0aaed1c71c53b2d56514662a21c4664dda41fded68b258a2a",
+    "treatment": "Exact English snapshot from PR #12 source commit 780bcbf6dc59ea471a19b900523ef79693493670"
+  },
+  "decision-handoff": {
+    "title": "Decision adoption handoff",
+    "file": "DECISIONS_BASELINE_v1.0.json",
+    "category": "Adopted contract · versioned PR #12 source",
+    "description": "Versioned source at 780bcbf. Adoption is distinct from implementation and physical validation.",
+    "original_path": "Docs/decisions/DECISIONS_BASELINE_v1.0.json",
+    "original_sha256": "0973e273d79ec741623255816ab9d34e0dd1bbcf11f0cdc1d01e58807cfcb9ee",
+    "treatment": "Exact English snapshot from PR #12 source commit 780bcbf6dc59ea471a19b900523ef79693493670"
+  },
+  "icd02": {
+    "title": "TMTC ICD revision 0.2",
+    "file": "TMTC_ICD_v0.2.md",
+    "category": "Adopted contract · versioned PR #12 source",
+    "description": "Versioned source at 780bcbf. Adoption is distinct from implementation and physical validation.",
+    "original_path": "Docs/TMTC_ICD_v0.2.md",
+    "original_sha256": "47284dea692dc0e49ebed3f74d3466716de73c7ae0d01cd32fa97f7a7ae0c95a",
+    "treatment": "English snapshot from PR #12 commit 780bcbf6dc59ea471a19b900523ef79693493670; trailing Markdown hard-break spaces removed, technical text unchanged."
+  },
+  "contract-current": {
+    "title": "Versioned S1 source contract v0.1",
+    "file": "SHARED_CONTRACT_VERSIONED_v0.1.md",
+    "category": "Historical scalar / preliminary source",
+    "description": "Retained historical snapshot. Current three-wheel scope follows baseline 1.1, ICD 0.3 and prospective shared contract 0.2; no S1 implementation follows from a specification.",
+    "original_path": "Docs/firmware/SHARED_CONTRACT_v0.1.md",
+    "original_sha256": "6882c919248e3d8ddc4964e94ee1cb0983df944f4c3b0380cc8ea46d93d9da89",
+    "treatment": "Exact English snapshot from PR #12 source commit 780bcbf6dc59ea471a19b900523ef79693493670"
+  },
+  "decisions11": {
+    "title": "Three-wheel baseline 1.1",
+    "file": "DECISIONS_BASELINE_v1.1.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Docs/decisions/DECISIONS_BASELINE_v1.1.md",
+    "original_sha256": "9405b1bcdefdf55e0b360d68ff80eab695b4ec9979b8f2e46d848b6a1b0f539c",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "icd03": {
+    "title": "Additive full-attitude ICD 0.3",
+    "file": "TMTC_ICD_v0.3.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Docs/TMTC_ICD_v0.3.md",
+    "original_sha256": "96d0a79a308f94e59de3cee980c213b2fee08421321577a1115ce7dbfa40a67f",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "contract3d": {
+    "title": "Prospective shared firmware contract 0.2",
+    "file": "SHARED_CONTRACT_v0.2.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Docs/firmware/SHARED_CONTRACT_v0.2.md",
+    "original_sha256": "8715f8c096f1905d4f3cbf44e2a431d567beff07cc146ba389ac3d7a6d98d42e",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "plant3d": {
+    "title": "Coupled three-wheel model and validation scope",
+    "file": "THREE_AXIS.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Docs/dynamics/THREE_AXIS.md",
+    "original_sha256": "28a731bd2f1f515dafcbd97c51978113aa149f78749a2973081ba0556ee30daf",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "webcam3d": {
+    "title": "Three-wheel webcam demonstration and limits",
+    "file": "WEBCAM_3D.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Docs/Simulator/WEBCAM_3D.md",
+    "original_sha256": "af6222b30254d694f792e49ed28b84d94ffdbf07f9028a48d539444fb3b2e74a",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "validation3d": {
+    "title": "Three-wheel host validation record",
+    "file": "VALIDATION_3D.md",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "original_path": "Docs/Simulator/VALIDATION_3D.md",
+    "original_sha256": "5c47a957750817dee159d760fbc7cb25829ef2ec19fb73b69804e06dcf6f149a",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved.",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519"
+  },
+  "dyn1": {
+    "title": "DYN1 ideal scalar regression",
+    "file": "DYN1_MODEL.md",
+    "original_path": "Simulator/dynamics/README.md",
+    "original_sha256": "bd912b2ea3da3241eba5dfc4ab4c64e366013bd84f1b07df5d5ba40177093742",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved."
+  },
+  "dyn-integration": {
+    "title": "Integrated DYN1 host data path",
+    "file": "DYNAMICS_SIMULATOR_INTEGRATION.md",
+    "original_path": "Docs/dynamics/SIMULATOR_INTEGRATION.md",
+    "original_sha256": "9c088d1a48159470ef3d093b3f7cfd5d5824539b835289410e816a910b1b7c9c",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved."
+  },
+  "level0": {
+    "title": "Integrated Level 0 architecture and tests",
+    "file": "LEVEL0.md",
+    "original_path": "Docs/Simulator/LEVEL0.md",
+    "original_sha256": "4050e3838004e66f51ddcf3fce4feee3f5d0981b8f2810d2b907b36d2db82359",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved."
+  },
+  "launchers": {
+    "title": "Windows application launchers",
+    "file": "INTERFACES_README.md",
+    "original_path": "Interfaces/README.md",
+    "original_sha256": "aa90b8e0605c5ec85e78fa1d79e20a3e8904e584b3bd303cc64a313f82854812",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved."
+  },
+  "workflow": {
+    "title": "Simulator and dynamics CI workflow",
+    "file": "DYNAMICS_CI.yml",
+    "original_path": ".github/workflows/dynamics.yml",
+    "original_sha256": "8b36be084c495f6e95b4ca12dba391dc37170bd87cfcc49b7b882a8ec6959176",
+    "source_commit": "4db5432bc01f49c4f231ee62e638c5288c508519",
+    "category": "Integrated main source · reviewed 23 October 2026",
+    "description": "Snapshot at 4db5432. Any feature-stage/dependency wording in the original describes authoring history; this review verifies PRs #13/#15/#16 integrated. Implementation scope and physical evidence remain separate.",
+    "treatment": "English snapshot from integrated main 4db5432bc01f49c4f231ee62e638c5288c508519; LF and trailing Markdown spaces normalized; technical text preserved."
+  }
+}

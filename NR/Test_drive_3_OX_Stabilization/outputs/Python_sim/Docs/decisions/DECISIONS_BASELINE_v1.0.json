@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "planning_decision_handoff",
+  "version": "1.0",
+  "adoptedOn": "2026-10-22",
+  "authority": {
+    "type": "explicit_user_delegation",
+    "instruction": "podes tu decidir o que é o melhor para o projeto",
+    "individualTeammateApprovalsClaimed": false
+  },
+  "normativeDocument": "DECISIONS_BASELINE_v1.0.md",
+  "sourcePlanner": "Docs/system_explorer/planner.json",
+  "observedCheckoutCommit": "dac61c928b1e04d4f3e5fd400cd284160b803ac9",
+  "automaticallyApplicablePatch": false,
+  "decisions": [
+    {
+      "id": "D-C2-01",
+      "adoptedChoice": "Operational mode; Standby maps to STANDBY on both Simulator and ESP32.",
+      "suggestedPlannerState": "resolved",
+      "decisionStatus": "decided",
+      "remainingEvidence": []
+    },
+    {
+      "id": "D-C2-02",
+      "adoptedChoice": "Publish usable attitude only; initial telemetry 10 Hz, source max age 250000 us, GS stale at 500 ms local receive age.",
+      "suggestedPlannerState": "resolved",
+      "decisionStatus": "decided",
+      "remainingEvidence": [
+        "Implement and verify availability, timeout and reconnect behavior."
+      ]
+    },
+    {
+      "id": "D-C2-03",
+      "adoptedChoice": "GET_STATUS requires exactly data={}; invalid command payload receives negative ACK without SYSTEM_STATUS.",
+      "suggestedPlannerState": "resolved",
+      "decisionStatus": "decided",
+      "remainingEvidence": [
+        "Implement payload and direction validation and shared examples."
+      ]
+    },
+    {
+      "id": "D-C2-04",
+      "adoptedChoice": "Strict JSON integer sequence/time fields in [0, 9007199254740991]; internal uint64_t remains unchanged.",
+      "suggestedPlannerState": "resolved",
+      "decisionStatus": "decided",
+      "remainingEvidence": [
+        "Update Python and C++ validation and ICD; verify boundary behavior."
+      ]
+    },
+    {
+      "id": "D-BRIDGE",
+      "adoptedChoice": "Native C++17 library with a versioned C ABI called from Python ctypes; synchronous deterministic step/reset.",
+      "suggestedPlannerState": "resolved",
+      "decisionStatus": "decided",
+      "remainingEvidence": [
+        "Implement J1; verify isolation, reset, time and native/Python parity."
+      ]
+    },
+    {
+      "id": "D-PLANT",
+      "adoptedChoice": "Aligned Yaw plant; explicit motor-on-wheel torque and one body-reaction sign conversion; initial RK4 1 ms plant and 10 ms algorithm test profile.",
+      "suggestedPlannerState": "open",
+      "decisionStatus": "architecture_decided_evidence_pending",
+      "remainingEvidence": [
+        "Identify body/wheel inertias, friction and actuator response/limits with provenance.",
+        "Verify numerical convergence and model invariants."
+      ]
+    },
+    {
+      "id": "D-HARDWARE",
+      "adoptedChoice": "Normalized device-independent interfaces and hardware acceptance procedure; simulated vision starts with configurable GRAY8 320x240.",
+      "suggestedPlannerState": "open",
+      "decisionStatus": "architecture_decided_evidence_pending",
+      "remainingEvidence": [
+        "Identify delivered devices and verify wiring, scales, calibration and operating limits before physical activation."
+      ]
+    },
+    {
+      "id": "D-VISION",
+      "adoptedChoice": "Timestamped visual target direction updates the existing Yaw/body-rate chain; inertial hold during loss, limited reacquisition, no invented zero error.",
+      "suggestedPlannerState": "resolved",
+      "decisionStatus": "decided",
+      "remainingEvidence": [
+        "Implement sensing/control features and verify latency, occlusion, tracking and tuning."
+      ]
+    },
+    {
+      "id": "D-TRANSPORT",
+      "adoptedChoice": "TCP/UTF-8 NDJSON over Wi-Fi station mode; cube server, GS client, configurable endpoint, default port 5000, one active GS connection.",
+      "suggestedPlannerState": "resolved",
+      "decisionStatus": "decided",
+      "remainingEvidence": [
+        "Implement adapters and verify real network/target operation separately from host tests."
+      ]
+    }
+  ],
+  "configuration": {
+    "initialWireMode": "STANDBY",
+    "wireIntegerMax": 9007199254740991,
+    "protocolVersion": 1,
+    "targetIcdRevision": "0.2",
+    "telemetryPeriodUs": 100000,
+    "telemetryMaxSampleAgeUs": 250000,
+    "gsStaleAfterMs": 500,
+    "plantStepUs": 1000,
+    "algorithmStepUs": 10000,
+    "simulatedCameraPeriodUs": 50000,
+    "tcpDefaultPort": 5000,
+    "numericProfileMeaning": "configurable initial software test profile; not measured target capabilities or hardware operating limits"
+  },
+  "implementationState": "No implementation, test pass or physical evidence is implied by adopting decisions.",
+  "publication": {
+    "scope": "decision, shared contract and ICD documentation only",
+    "baseCommit": "7702c34069bdfefa4a9b0c974b6d14445e4804ec",
+    "implementationUpdated": false,
+    "plannerUpdated": false
+  }
+}
